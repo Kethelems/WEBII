@@ -1,0 +1,46 @@
+<%- include('partials/head', { title: 'Logs de auditoria' }) %>
+      <header class="border-b border-brand-200/80 bg-white/75 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <a href="/admin" class="font-display text-xl font-bold">MarketMVP</a>
+          <nav class="hidden gap-5 text-sm font-medium md:flex">
+            <a href="/admin" class="hover:text-accent-600">Usuários</a>
+            <a href="/admin/logs" class="font-semibold text-accent-600">Logs</a>
+          </nav>
+          <form method="POST" action="/logout">
+            <button type="submit" class="rounded-full border border-brand-300 px-4 py-2 text-sm font-semibold hover:bg-brand-100">Sair</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+        <section class="rounded-3xl border border-brand-200 bg-white p-6 shadow-sm">
+          <h1 class="font-display text-3xl font-bold">Logs de auditoria</h1>
+          <p class="mt-1 text-sm text-brand-700">Registro de todas as ações não-GET da aplicação.</p>
+
+          <div class="mt-4 overflow-x-auto rounded-2xl border border-brand-200">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-brand-100 text-brand-800">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Data/Hora</th>
+                  <th class="px-4 py-3 font-semibold">Usuário</th>
+                  <th class="px-4 py-3 font-semibold">Método</th>
+                  <th class="px-4 py-3 font-semibold">Rota</th>
+                  <th class="px-4 py-3 font-semibold">Resumo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-200 bg-white">
+                <% logs.forEach(log => { %>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap"><%= new Date(log.criado_em * 1000).toLocaleString('pt-BR') %></td>
+                  <td class="px-4 py-3"><%= log.usuario_email || '—' %></td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold"><%= log.metodo %></span></td>
+                  <td class="px-4 py-3"><%= log.rota %></td>
+                  <td class="px-4 py-3"><%= log.resumo %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+<%- include('partials/footer') %>

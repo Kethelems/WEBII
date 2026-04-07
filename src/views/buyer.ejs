@@ -1,0 +1,21 @@
+<%- include('partials/head', { title: 'Área do comprador' }) %>
+      <header class="border-b border-brand-200/80 bg-white/75 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <a href="/comprador" class="font-display text-xl font-bold">MarketMVP</a>
+          <form method="POST" action="/logout">
+            <button type="submit" class="rounded-full border border-brand-300 px-4 py-2 text-sm font-semibold hover:bg-brand-100">Sair</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+        <section class="rounded-3xl border border-brand-200 bg-white p-6 shadow-sm">
+          <h1 class="font-display text-3xl font-bold">Área do comprador</h1>
+          <p class="mt-2 text-brand-700">Bem-vindo, <strong><%= usuario.nome %></strong>! Explore os produtos disponíveis.</p>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-2xl bg-brand-100 p-4"><p class="text-xs font-semibold uppercase tracking-wider">Meus pedidos</p><p class="mt-2 font-display text-3xl font-bold">0</p></div>
+            <div class="rounded-2xl bg-brand-100 p-4"><p class="text-xs font-semibold uppercase tracking-wider">Itens no carrinho</p><p class="mt-2 font-display text-3xl font-bold">0</p></div>
+          </div>
+        </section>
+      </main>
+<%- include('partials/footer') %>

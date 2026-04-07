@@ -1,0 +1,16 @@
+services:
+  app-dev:
+    build:
+      context: .
+      target: dev
+    container_name: trabalho-t1-dev
+    ports:
+      - "3333:3333"
+    environment:
+      - PORT=3333
+      - STAGE=dev
+      - SESSION_SECRET=marketmvp-secret-2026
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev:container
